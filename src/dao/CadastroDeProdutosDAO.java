@@ -20,7 +20,7 @@ public class CadastroDeProdutosDAO {
     
     String sql = "insert into produto (nome, quant_ent, preco) values (?, ?, ?)";
     
-    CadastroDeProdutosDAO() {
+    public CadastroDeProdutosDAO() {
         this.conex = new Conexao();
         this.conn = this.conex.getConection();
     }
@@ -33,7 +33,7 @@ public class CadastroDeProdutosDAO {
             st.setInt(2, produto.getQuantidade());
             st.setDouble(3, produto.getValor());
             
-            st.executeQuery();
+            st.executeUpdate();
             
             
         } catch (Exception e) {

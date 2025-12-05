@@ -11,6 +11,13 @@ public class UsuarioCompletoDAO {
     private Login login;
     private TyperUser typeruser;
 
+    public UsuarioCompletoDAO() {
+        this.usuario = new Usuario();
+        this.cpf = new CpfOuCnpj();
+        this.login = new Login();
+        this.typeruser = new TyperUser();
+    }
+
     public Usuario getUsuario() {
         return usuario;
     }
@@ -41,6 +48,16 @@ public class UsuarioCompletoDAO {
 
     public void setTyperuser(TyperUser typeruser) {
         this.typeruser = typeruser;
+    }
+    
+    public String toString() {
+        return "UsuarioCompleto {" + 
+                usuario.getNome() + " | " +
+                usuario.getSobreNome() + " | " +
+                cpf.getCpf() + " | " +
+                login.getEmail() + " | " +
+                typeruser.getTyperUSer() + "\n"
+                ;
     }
     
     

@@ -15,9 +15,9 @@ public class BuscarPorProdutos {
     private Conexao conex;
     private Connection conn;
     
-    BuscarPorProdutos() {
+    public BuscarPorProdutos() {
         this.conex = new Conexao();
-        this.conn = this.conex.getConection();
+        this.conn = conex.getConection();
     }
     
     
@@ -25,7 +25,7 @@ public class BuscarPorProdutos {
         String sql = "select * from produto";
         
         try {
-            PreparedStatement st = this.conn.prepareStatement(sql);
+            PreparedStatement st = conn.prepareStatement(sql);
             
              ResultSet rs = st.executeQuery();
             

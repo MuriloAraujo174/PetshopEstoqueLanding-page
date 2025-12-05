@@ -13,6 +13,16 @@ public class FonecedorCompletoDAO {
     private Produto produto;
     private Fornecedor fornecedor;
 
+    public FonecedorCompletoDAO() {
+        this.endereco = new Endereco();
+        this.cnpj = new CpfOuCnpj();
+        this.contato = new Contato();
+        this.produto = new Produto();
+        this.fornecedor = new Fornecedor();
+    }
+    
+    
+
     public Endereco getEndereco() {
         return endereco;
     }
@@ -51,5 +61,17 @@ public class FonecedorCompletoDAO {
 
     public void setFornecedor(Fornecedor fornecedor) {
         this.fornecedor = fornecedor;
+    }
+    
+    public String toString() {
+        return "Fonecedor {" + 
+                fornecedor.getNome() + " | " +
+                endereco.getPais() + " | " +
+                endereco.getEstado() + " | " +
+                endereco.getRua() + " | " +
+                endereco.getBairo() + " | " +
+                endereco.getCep() + " | " +
+                cnpj.getCnpj() + "}" + "\n";
+                
     }
 }

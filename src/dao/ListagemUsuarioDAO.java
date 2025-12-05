@@ -15,16 +15,13 @@ public class ListagemUsuarioDAO {
     Conexao conx = null;
     Connection conn = null;
     
-    public void ListagemUsuarioDAO() {
+    public ListagemUsuarioDAO() {
         this.conx = new Conexao();
         this.conn = this.conx.getConection();
     }
     
     public List<UsuarioCompletoDAO> listar() {
         String sql = "select * from usuario";
-        
-        UsuarioCompletoDAO dto = new UsuarioCompletoDAO();
-        
         
         try {
             PreparedStatement st = this.conn.prepareStatement(sql);
@@ -34,7 +31,7 @@ public class ListagemUsuarioDAO {
             List<UsuarioCompletoDAO> lista = new ArrayList<>();
             
             while(rs.next()) {
-                Usuario usuario = new Usuario();
+                 UsuarioCompletoDAO dto = new UsuarioCompletoDAO();
                 
                 dto.getUsuario().setId(rs.getInt("id"));
                 dto.getUsuario().setNome(rs.getString("nome"));

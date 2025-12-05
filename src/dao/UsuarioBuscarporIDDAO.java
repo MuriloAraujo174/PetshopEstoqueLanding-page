@@ -16,7 +16,7 @@ public class UsuarioBuscarporIDDAO {
     Conexao conx = null;
     Connection conn = null;
     
-    public void UsuarioBuscarporIDDAO() {
+    public UsuarioBuscarporIDDAO() {
         this.conx = new Conexao();
         this.conn = conx.getConection();
     }

@@ -12,7 +12,7 @@ public class BuscarProdutoPorNameDAO {
     private Conexao conex;
     private Connection conn;
     
-    public void BuscarProdutoPorNameDAO() {
+    public BuscarProdutoPorNameDAO() {
         this.conex = new Conexao();
         this.conn = this.conex.getConection();
     }

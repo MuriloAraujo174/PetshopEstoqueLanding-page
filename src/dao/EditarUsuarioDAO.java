@@ -38,7 +38,7 @@ public class EditarUsuarioDAO {
             st.setString(4, dto.getLogin().getEmail());
             st.setInt(5, dto.getUsuario().getId());
             
-            st.executeQuery();
+            st.executeUpdate();
             
         } catch (Exception ex) {
              Logger.getLogger(EditarUsuarioDAO.class.getName()).log(Level.SEVERE, null, ex);

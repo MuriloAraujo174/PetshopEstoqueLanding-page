@@ -16,7 +16,7 @@ public class UsuarioCadastroDAO {
     
     String sql = "insert into usuario (nome, sobrenome, cpf, email, senha, tipoFuncionario) values (?, ?, ?, ?, ?, ?)";
     
-    public void UsuarioCadastroDAO() {
+    public UsuarioCadastroDAO() {
         this.conx = new Conexao();
         this.conn = this.conx.getConection();
     }
@@ -35,6 +35,7 @@ public class UsuarioCadastroDAO {
             st.setString(5, criptor.getSHA256(dto.getLogin().getSenha()));
             st.setString(6, dto.getTyperuser().getTyperUSer());
             
+            st.executeUpdate();
             
         } catch (Exception e) {
         }

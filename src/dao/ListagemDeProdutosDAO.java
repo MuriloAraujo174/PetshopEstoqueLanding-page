@@ -9,7 +9,7 @@ public class ListagemDeProdutosDAO {
     private Conexao conex;
     private Connection conn;
     
-    public void  ListagemDeProdutosDAO() {
+    public ListagemDeProdutosDAO() {
         this.conex = new Conexao();
         this.conn = conex.getConection();
     }

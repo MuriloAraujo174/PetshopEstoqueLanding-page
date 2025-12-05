@@ -35,4 +35,11 @@ public non-sealed class Produto extends Person{
     public void setValor(Double valor) {
         this.valor = valor;
     }
+    
+    public String toString() {
+        return "Produtos { " + 
+                "Nome = " + getNome() + " | " +
+                "Quantidade = " + quantidade + " | " +
+                "Valor = " + valor + " }" + "\n";
+    }
 }

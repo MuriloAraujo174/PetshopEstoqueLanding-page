@@ -20,7 +20,7 @@ public class UsuarioExcluirDAO {
     Conexao conx = null;
     Connection conn = null;
     
-    public void UsuarioExcluirDAO() {
+    public UsuarioExcluirDAO() {
         this.conx = new Conexao();
         this.conn = conx.getConection();
     }
@@ -33,7 +33,7 @@ public class UsuarioExcluirDAO {
             
             st.setInt(1, id);
             
-            st.executeQuery();
+            st.executeUpdate();
         } catch (Exception ex) {
              Logger.getLogger(UsuarioExcluirDAO.class.getName()).log(Level.SEVERE, null, ex);
             JOptionPane.showMessageDialog(null, ex.getMessage());

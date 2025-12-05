@@ -26,14 +26,9 @@ public class Conexao {
     
     public Connection getConection() {
         try {
-            
-            if(conn == null || conn.isClosed()) {
-                conn = DriverManager.getConnection(url, root, password);
-                System.out.println("Conection bem sucedida");
-                return conn;
-            } else {
-                return null;
-            }
+            conn = DriverManager.getConnection(url, root, password);
+            System.out.println("Conection bem sucedida");
+            return conn;
         } catch (Exception ex) {
             Logger.getLogger(Conexao.class.getName()).log(Level.SEVERE, null, ex);
             JOptionPane.showMessageDialog(null, ex.getMessage());

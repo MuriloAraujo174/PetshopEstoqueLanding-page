@@ -37,14 +37,14 @@ public class FornecedorDAO {
            st.setString(1, dto.getFornecedor().getNome());
            st.setString(2, dto.getEndereco().getPais());
            st.setString(3, dto.getEndereco().getEstado());
-           st.setInt(4, idProduto);
+           st.setInt(4, dto.getProduto().getId());
            st.setString(5, dto.getEndereco().getRua());
            st.setString(6, dto.getEndereco().getBairo());
            st.setString(7, dto.getEndereco().getCep());
            st.setString(8, dto.getContato().getContato());
            st.setString(9, dto.getCnpj().getCnpj());
            
-           st.executeQuery();
+           st.executeUpdate();
             
             
         } catch (Exception ex) {

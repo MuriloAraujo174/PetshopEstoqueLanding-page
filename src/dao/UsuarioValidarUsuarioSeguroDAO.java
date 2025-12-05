@@ -19,9 +19,7 @@ public class UsuarioValidarUsuarioSeguroDAO {
     
     public UsuarioCompletoDAO validarUsuarioSefuro(Login login) {
         String sql = "String sql = \"select * from usuario where email = ? and senha = ?\";";
-        
-        UsuarioCompletoDAO dto = new UsuarioCompletoDAO();
-        
+
         String loginEncontrado = null;
         
         try {
@@ -33,6 +31,8 @@ public class UsuarioValidarUsuarioSeguroDAO {
             ResultSet rs = st.executeQuery();
             
             while(rs.next()) {
+                UsuarioCompletoDAO dto = new UsuarioCompletoDAO();
+                
                 dto.getUsuario().setId(rs.getInt("id"));
                 dto.getUsuario().setNome(rs.getString("nome"));
                 dto.getUsuario().setSobreNome(rs.getString("sobrenome"));
