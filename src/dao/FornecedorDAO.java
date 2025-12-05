@@ -24,28 +24,25 @@ public class FornecedorDAO {
         this.conn = this.conex.getConection();
     }
     
-    public void cadastroFornecedor(Fornecedor fornecedor) {
+    public void cadastroFornecedor(FonecedorCompletoDAO dto) {
         
-        Endereco endereco = new Endereco();
-        Produto produto = new Produto();
-        Contato contato = new Contato();
-        CpfOuCnpj cpf = new CpfOuCnpj();
+        
         BuscarProdutoPorNameDAO buscar = new BuscarProdutoPorNameDAO();
         
-        int idProduto = buscar.buscarIDProdutoPorName(produto.getNome());
+        int idProduto = buscar.buscarIDProdutoPorName(dto.getProduto().getNome());
         
         try {
            PreparedStatement st = this.conn.prepareStatement(sql);
             
-           st.setString(1, fornecedor.getNome());
-           st.setString(2, endereco.getPais());
-           st.setString(3, endereco.getEstado());
+           st.setString(1, dto.getFornecedor().getNome());
+           st.setString(2, dto.getEndereco().getPais());
+           st.setString(3, dto.getEndereco().getEstado());
            st.setInt(4, idProduto);
-           st.setString(5, endereco.getRua());
-           st.setString(6, endereco.getBairo());
-           st.setString(7, endereco.getCep());
-           st.setString(8, contato.getContato());
-           st.setString(9, cpf.getCpf());
+           st.setString(5, dto.getEndereco().getRua());
+           st.setString(6, dto.getEndereco().getBairo());
+           st.setString(7, dto.getEndereco().getCep());
+           st.setString(8, dto.getContato().getContato());
+           st.setString(9, dto.getCnpj().getCnpj());
            
            st.executeQuery();
             

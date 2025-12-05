@@ -4,10 +4,12 @@
  */
 package dao;
 
-import beans.Usuario;
 import conection.Conexao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -24,12 +26,23 @@ public class EditarUsuarioDAO {
         this.conn = this.conx.getConection();
     }
     
-    public void editar(Usuario usuario) {
+    public void editar(UsuarioCompletoDAO dto) {
         String sql = "update usuario set nome = ?, sobrenome = ?, cpf = ?, email = ? where id = ?";
         
         try {
             PreparedStatement st = this.conn.prepareStatement(sql);
-        } catch (Exception e) {
+            
+            st.setString(1, dto.getUsuario().getNome());
+            st.setString(2, dto.getUsuario().getSobreNome());
+            st.setString(3, dto.getCpf().getCpf());
+            st.setString(4, dto.getLogin().getEmail());
+            st.setInt(5, dto.getUsuario().getId());
+            
+            st.executeQuery();
+            
+        } catch (Exception ex) {
+             Logger.getLogger(EditarUsuarioDAO.class.getName()).log(Level.SEVERE, null, ex);
+            JOptionPane.showMessageDialog(null, ex.getMessage());
         }
         
     }

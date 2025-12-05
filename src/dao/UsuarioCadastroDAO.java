@@ -1,13 +1,6 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package dao;
 
-import beans.CpfOuCnpj;
-import beans.Login;
-import beans.TyperUser;
-import beans.Usuario;
+
 import conection.Conexao;
 import cription.Criptografia;
 import java.sql.Connection;
@@ -28,22 +21,19 @@ public class UsuarioCadastroDAO {
         this.conn = this.conx.getConection();
     }
     
-    public void cadastra(Usuario usuario) {
+    public void cadastra(UsuarioCompletoDAO dto) {
 
-        CpfOuCnpj cpf = new CpfOuCnpj();
-        Login login = new Login();
         Criptografia criptor = new Criptografia();
-        TyperUser typerUser = new TyperUser();
         
         try {
             PreparedStatement st = this.conn.prepareStatement(sql);
             
-            st.setString(1, usuario.getNome());
-            st.setString(2, usuario.getSobreNome());
-            st.setString(3, cpf.getCpf());
-            st.setString(4, login.getEmail());
-            st.setString(5, criptor.getSHA256(login.getSenha()));
-            st.setString(6, typerUser.getTyperUSer());
+            st.setString(1, dto.getUsuario().getNome());
+            st.setString(2, dto.getUsuario().getSobreNome());
+            st.setString(3, dto.getCpf().getCpf());
+            st.setString(4, dto.getLogin().getEmail());
+            st.setString(5, criptor.getSHA256(dto.getLogin().getSenha()));
+            st.setString(6, dto.getTyperuser().getTyperUSer());
             
             
         } catch (Exception e) {
